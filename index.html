@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Astra's of Nitin 😎 </title>
+<meta name="claude:search" content="A browser-only toolkit for capture-the-flag practice with a one-click flag finder for pasted text, images, PCAP captures and other files. It decodes Base64, hex, binary, URL, Morse and Caesar text, auto-detects layered encodings and flag patterns, hashes text, and inspects local files (file type, hexdump, strings, hidden trailing data). Includes a searchable resource list and a notebook. Similar to CyberChef.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef2f5;--panel:#fff;--ink:#15212b;--muted:#566675;--line:#cdd7df;--accent:#0b6e86;--accent-ink:#fff;--code:#e3eaef;--bad:#a1281f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e151b;--panel:#15202a;--ink:#dde7ee;--muted:#93a5b3;--line:#2a3947;--accent:#5ec4de;--accent-ink:#06222b;--code:#0b1116;--bad:#ff8f84;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e151b;--panel:#15202a;--ink:#dde7ee;--muted:#93a5b3;--line:#2a3947;--accent:#5ec4de;--accent-ink:#06222b;--code:#0b1116;--bad:#ff8f84;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:30px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:18px;margin:0 0 12px}
+p{margin:0 0 12px;color:var(--muted);max-width:68ch}
+[role=tablist]{display:flex;gap:4px;margin:22px 0 0;border-bottom:1px solid var(--line);overflow-x:auto}
+[role=tab]{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:600 15px inherit;font-family:inherit;padding:10px 14px;cursor:pointer;white-space:nowrap}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.pane{background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;padding:20px}
+textarea,input,select,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{width:100%;min-height:120px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px;resize:vertical}
+input[type=search],input[type=text],select{max-width:100%}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600;cursor:pointer}
+button.ghost{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,[role=tab]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+pre{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);border-radius:6px;padding:14px;margin:10px 0;min-height:52px}
+pre.err{color:var(--bad)}
+details{margin:12px 0}summary{cursor:pointer;font-weight:600}
+.status{color:var(--muted);font-size:14px;min-height:20px}
+#res{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.tile{border:1px solid var(--line);border-radius:6px;padding:14px}
+.tile h3{margin:0 0 2px;font-size:16px}.tile small{color:var(--muted)}.tile p{margin:6px 0 8px;font-size:14px}
+a{color:var(--accent)}
+.hint{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+#drop{border:2px dashed var(--line);border-radius:8px;padding:22px;text-align:center;cursor:pointer;margin:12px 0;color:var(--muted)}
+#drop.on,#drop:hover{border-color:var(--accent);color:var(--ink)}
+.banner{font-weight:600;font-size:18px;padding:14px;border-radius:6px;border:1px solid var(--line);margin:14px 0}
+.banner.ok{border-color:var(--accent);background:var(--code)}
+.find{border-left:3px solid var(--accent);padding:6px 12px;margin:8px 0}
+.find code{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;overflow-wrap:anywhere;font-size:15px}
+.find small{color:var(--muted)}
+.star{margin-top:4px;cursor:pointer;font-size:13px;padding:5px 9px}
+ol.steps{margin:6px 0 10px;padding-left:22px}.links a{margin-right:14px}
+#qres ul{padding-left:20px;overflow-wrap:anywhere}
+.chk label{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0}.chk input{width:auto}#selout{border:1px solid var(--line);border-radius:6px;padding:14px;margin:10px 0}#selout p{margin:6px 0}.sec{margin:24px 0 8px;font-size:16px}
+
+</style>
+</head>
+<body>
+<main>
+<h1>CTF Nexus</h1>
+<p>Decode text, inspect files and look up references. Everything runs in your browser and nothing is uploaded. Use it only on challenges you’re allowed to work on.</p>
+
+<div role="tablist" aria-label="Tools">
+<button role="tab" aria-selected="true" data-t="quick">⚡ Quick solve</button>
+<button role="tab" aria-selected="false" data-t="text">Text tools</button>
+<button role="tab" aria-selected="false" data-t="file">File inspector</button>
+<button role="tab" aria-selected="false" data-t="play">Playbook</button>
+<button role="tab" aria-selected="false" data-t="res">Resources</button>
+<button role="tab" aria-selected="false" data-t="notes">Notebook</button>
+</div>
+
+<section class="pane" id="p-quick">
+<h2>⚡ Quick solve</h2>
+<p>Paste the challenge text, drop a file, or both. One click scans for flags, tries common decodings, and tells you where each result came from so you can check it yourself.</p>
+<label for="qt">Challenge text or encoded string (optional)</label>
+<textarea id="qt" placeholder="Paste anything the challenge gives you"></textarea>
+<div id="drop" tabindex="0" role="button" aria-label="Drop a file here or press Enter to choose one">Drop a file here, or click to choose<br><small id="qfn">No file selected. Images, PCAP captures, programs, archives and text all work.</small></div>
+<input type="file" id="qf" hidden>
+<div class="row">
+<input type="text" id="qp" placeholder="Flag prefix, e.g. picoCTF (optional)" aria-label="Flag prefix">
+<button class="primary" id="qgo">⚡ Auto find flag</button>
+</div>
+<div id="qres" aria-live="polite"></div>
+</section>
+<section class="pane" id="p-text" hidden>
+<h2>Text tools</h2>
+<label for="data">Input</label>
+<textarea id="data" placeholder="Paste text, an encoded string or a ciphertext"></textarea>
+<div class="row">
+<select id="op" aria-label="Operation">
+<optgroup label="Find automatically">
+<option value="magic">Auto-detect layered encodings</option>
+<option value="flags">Search for flag patterns</option>
+</optgroup>
+<optgroup label="Decode">
+<option value="b64d">Base64 decode</option>
+<option value="hexd">Hex decode</option>
+<option value="bind">Binary decode</option>
+<option value="urld">URL decode</option>
+<option value="morse">Morse decode</option>
+<option value="ts">Unix timestamp to date</option>
+</optgroup>
+<optgroup label="Encode">
+<option value="b64e">Base64 encode</option>
+<option value="hexe">Hex encode</option>
+<option value="bine">Binary encode</option>
+<option value="urle">URL encode</option>
+</optgroup>
+<optgroup label="Ciphers">
+<option value="rot13">ROT13</option>
+<option value="caesar">Caesar, try all 25 shifts</option>
+<option value="atbash">Atbash</option>
+<option value="rev">Reverse text</option>
+</optgroup>
+<optgroup label="Format and hash">
+<option value="json">JSON format</option>
+<option value="jsonmin">JSON minify</option>
+<option value="sha1">SHA-1</option>
+<option value="sha256">SHA-256</option>
+<option value="sha512">SHA-512</option>
+</optgroup>
+</select>
+<button class="primary" id="run">Run</button>
+<button class="ghost" id="copyOut">Copy output</button>
+<button class="ghost" id="useOut">Use output as input</button>
+</div>
+<p class="hint">Tip: press Ctrl+Enter to run. “Use output as input” lets you chain steps, for example Base64 then ROT13.</p>
+<pre id="out" aria-live="polite">Output appears here.</pre>
+<div class="status" id="st1"></div>
+</section>
+
+<section class="pane" id="p-file" hidden>
+<h2>File inspector</h2>
+<p>Detects the real file type from its first bytes, hashes it, and checks for data hidden after the end of the file.</p>
+<input type="file" id="file" aria-label="Choose a file to inspect">
+<pre id="info" aria-live="polite">Choose a file to see its details.</pre>
+<details><summary>Hexdump (first 256 bytes)</summary><pre id="hexdump"></pre></details>
+<details><summary>Readable strings</summary>
+<label for="sf">Filter strings</label>
+<input type="text" id="sf" placeholder="for example flag, password, http">
+<pre id="strs"></pre></details>
+</section>
+
+<section class="pane" id="p-play" hidden>
+<h2>Playbook</h2>
+<p>Pick what your challenge looks like. Each entry says what to try first and which site to open. Nothing here needs AI.</p>
+<div id="play"></div>
+</section>
+
+<section class="pane" id="p-res" hidden>
+<h2>Resources</h2>
+<h3 class="sec">What did you get? Find the right site</h3>
+<label for="sel">What does the challenge give you?</label>
+<select id="sel"></select>
+<div id="selout" aria-live="polite"></div>
+<h3 class="sec">Top 10 bookmarks <span id="topn" class="hint"></span></h3>
+<div class="chk" id="top"></div>
+<div class="row"><button class="primary" id="copyTop">Copy all 10 links</button><span class="status" id="st3"></span></div>
+<h3 class="sec">All resources, best first (P1 = start here)</h3>
+<div class="row">
+<input type="search" id="q" placeholder="Search tools or topics" aria-label="Search resources">
+<select id="cat" aria-label="Category"></select>
+</div>
+<div id="res"></div>
+<h3 class="sec">Practice before a competition</h3>
+<div id="prac"></div>
+</section>
+
+<section class="pane" id="p-notes" hidden>
+<h2>Notebook</h2>
+<label for="notes">Observations, hypotheses and evidence</label>
+<textarea id="notes" style="min-height:260px" placeholder="Notes save in this browser automatically."></textarea>
+<div class="row"><button class="primary" id="copyNotes">Copy notes</button><button class="ghost" id="clearNotes">Clear notes</button></div>
+<div class="status" id="st2"></div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+const clean=s=>s.replace(/\s/g,'');
+const show=b=>{try{return dec.decode(b)}catch(e){return Array.from(b,c=>String.fromCharCode(c)).join('')}};
+const P=s=>s.length?[...s].filter(c=>(c>=' '&&c<='~')||c==='\n'||c==='\t'||c==='\r').length/s.length:0;
+const shift=(s,k)=>s.replace(/[a-z]/gi,c=>{const o=c<'a'?65:97;return String.fromCharCode((c.charCodeAt(0)-o+k+26)%26+o)});
+const atb=s=>s.replace(/[a-z]/gi,c=>{const o=c<'a'?65:97;return String.fromCharCode(o+25-(c.charCodeAt(0)-o))});
+const M={};'.- A,-... B,-.-. C,-.. D,. E,..-. F,--. G,.... H,.. I,.--- J,-.- K,.-.. L,-- M,-. N,--- O,.--. P,--.- Q,.-. R,... S,- T,..- U,...- V,.-- W,-..- X,-.-- Y,--.. Z,----- 0,.---- 1,..--- 2,...-- 3,....- 4,..... 5,-.... 6,--... 7,---.. 8,----. 9'.split(',').forEach(x=>{const[a,b]=x.split(' ');M[a]=b});
+const FL=/[A-Za-z0-9_]{2,16}\{[^}\n]{2,120}\}/g;
+
+const b64b=s=>{let t=clean(s).replace(/-/g,'+').replace(/_/g,'/');if(!/^[A-Za-z0-9+/]*={0,2}$/.test(t)||t.length<4)throw Error('Not valid Base64.');while(t.length%4)t+='=';return Uint8Array.from(atob(t),c=>c.charCodeAt(0))};
+const hexb=s=>{const t=clean(s).replace(/0x|\\x/gi,'');if(!/^(?:[0-9a-f]{2})+$/i.test(t))throw Error('Not valid hex. Use pairs of 0-9 and a-f.');return Uint8Array.from(t.match(/../g),x=>parseInt(x,16))};
+const binb=s=>{const t=clean(s);if(!/^(?:[01]{8})+$/.test(t))throw Error('Binary must be complete 8-bit groups.');return Uint8Array.from(t.match(/.{8}/g),x=>parseInt(x,2))};
+const morse=s=>{if(!/^[.\-_/\s]+$/.test(s)||!/[.\-_]/.test(s))throw Error('Morse uses only dots, dashes, spaces and /.');return s.trim().replace(/_/g,'-').split(/\s*\/\s*|\s{3,}/).map(w=>w.split(/\s+/).map(c=>M[c]??'?').join('')).join(' ')};
+const dc={'Base64':s=>show(b64b(s)),'Hex':s=>show(hexb(s)),'Binary':s=>show(binb(s)),'URL':s=>decodeURIComponent(s),'Morse':s=>{const r=morse(s);if(r.includes('?'))throw 0;return r}};
+const H=a=>async s=>{if(!(window.crypto&&crypto.subtle))throw Error('Hashing needs a secure (https) page.');return hex(new Uint8Array(await crypto.subtle.digest(a,enc.encode(s))))};
+
+function flagScan(cands){const hits=[];const seen=new Set();for(const[n,v]of cands){const vs=[[n,v],[n+' + ROT13',shift(v,13)],[n+' + Atbash',atb(v)]];for(let k=1;k<26;k++)if(k!==13)vs.push([n+' + Caesar '+k,shift(v,k)]);for(const[nn,vv]of vs){for(const m of vv.match(FL)||[]){if(!seen.has(m)){seen.add(m);hits.push(nn+': '+m)}}}}return hits}
+function layers(s){const out=[],seen=new Set([s]);let q=[['Input',s]];for(let d=0;d<3;d++){const nq=[];for(const[n,v]of q)for(const k in dc){try{const r=dc[k](v);if(r&&!seen.has(r)&&P(r)>.9){seen.add(r);nq.push([n==='Input'?k:n+' → '+k,r])}}catch(e){}}out.push(...nq);q=nq}return out}
+
+const ops={
+b64d:s=>show(b64b(s)),hexd:s=>show(hexb(s)),bind:s=>show(binb(s)),urld:s=>decodeURIComponent(s),morse,
+b64e:s=>{let t='';enc.encode(s).forEach(x=>t+=String.fromCharCode(x));return btoa(t)},
+hexe:s=>hex(enc.encode(s)),bine:s=>Array.from(enc.encode(s),x=>x.toString(2).padStart(8,'0')).join(' '),urle:s=>encodeURIComponent(s),
+rot13:s=>shift(s,13),atbash:atb,rev:s=>[...s].reverse().join(''),
+caesar:s=>Array.from({length:25},(_,i)=>String(i+1).padStart(2,' ')+': '+shift(s,i+1)).join('\n'),
+json:s=>JSON.stringify(JSON.parse(s),null,2),jsonmin:s=>JSON.stringify(JSON.parse(s)),
+sha1:H('SHA-1'),sha256:H('SHA-256'),sha512:H('SHA-512'),
+ts:s=>{const t=clean(s);if(!/^-?\d+$/.test(t))throw Error('Enter a Unix time in seconds or milliseconds.');const ms=t.replace('-','').length>=13;const d=new Date(ms?Number(t):Number(t)*1000);if(isNaN(d))throw Error('That time is out of range.');return 'UTC    '+d.toISOString()+'\nLocal  '+d.toString()+'\nRead as '+(ms?'milliseconds':'seconds')},
+flags:s=>{const h=flagScan([['Input',s],...layers(s)]);return h.length?h.join('\n'):'No flag-like text found (pattern: word{...}). Try Auto-detect or decode manually first.'},
+magic:s=>{const l=layers(s);const f=flagScan([['Input',s],...l]);let r=l.length?'Readable results from decoding:\n\n'+l.map(([n,v])=>'['+n+']\n'+v).join('\n\n'):'No Base64, hex, binary, URL or Morse layer produced readable text.';r+='\n\n'+(f.length?'Flag-like text found:\n'+f.join('\n'):'No flag-like text found.');return r}
+};
+async function run(){const o=$('out');try{const s=$('data').value;if(!s.trim())throw Error('Paste some input first.');const r=await ops[$('op').value](s);o.className='';o.textContent=r;$('st1').textContent=r.length+' characters'}catch(e){o.className='err';o.textContent=e&&e.message?e.message:'This input can’t be processed with that operation.';$('st1').textContent=''}}
+$('run').onclick=run;
+$('data').addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Enter')run()});
+async function copy(text,st){try{await navigator.clipboard.writeText(text);st.textContent='Copied.'}catch(e){const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}t.remove();st.textContent=ok?'Copied.':'Copy blocked here. Select the text and copy it by hand.'}}
+$('copyOut').onclick=()=>copy($('out').textContent,$('st1'));
+$('useOut').onclick=()=>{if($('out').className==='err')return;$('data').value=$('out').textContent;$('st1').textContent='Output moved to input.'};
+
+/* File inspector */
+const sigs=[['89504e470d0a1a0a','PNG image'],['ffd8ff','JPEG image'],['47494638','GIF image'],['504b0304','ZIP archive (also DOCX, XLSX, JAR, APK)'],['7f454c46','ELF executable'],['4d5a','Windows executable (MZ)'],['25504446','PDF document'],['52494646','RIFF container (WAV, AVI, WEBP)'],['0a0d0d0a','PCAPNG capture'],['d4c3b2a1','PCAP capture'],['a1b2c3d4','PCAP capture'],['1f8b08','GZIP archive'],['377abcaf271c','7-Zip archive'],['526172211a07','RAR archive'],['424d','BMP image'],['494433','MP3 audio (ID3)'],['4f676753','OGG audio'],['53514c69746520666f726d6174','SQLite database']];
+function find(b,sig,from){outer:for(let i=from;i<=b.length-sig.length;i++){for(let j=0;j<sig.length;j++)if(b[i+j]!==sig[j])continue outer;return i}return -1}
+function last(b,sig){outer:for(let i=b.length-sig.length;i>=0;i--){for(let j=0;j<sig.length;j++)if(b[i+j]!==sig[j])continue outer;return i}return -1}
+let allStrs=[];
+function drawStrs(){const q=$('sf').value.toLowerCase();const l=allStrs.filter(s=>s.toLowerCase().includes(q));$('strs').textContent=l.length?l.slice(0,300).join('\n')+(l.length>300?'\n… '+(l.length-300)+' more, narrow the filter':''):'No matching strings.'}
+$('sf').oninput=drawStrs;
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;const big=f.size>32*1048576;
+try{const b=new Uint8Array(await(big?f.slice(0,1048576):f).arrayBuffer());const h=hex(b.slice(0,16));
+let type='Unknown (no known signature)';for(const[s,n]of sigs)if(h.startsWith(s)){type=n;break}
+const L=['Name        '+f.name,'Size        '+f.size.toLocaleString()+' bytes','Browser type '+(f.type||'unknown'),'Detected     '+type,'Modified     '+new Date(f.lastModified).toISOString()];
+if(f.name.includes('.')&&type.startsWith('Unknown')===false){const ext=f.name.split('.').pop().toLowerCase();const t=type.toLowerCase();if(!['jpg','jpeg','png','gif','zip','docx','xlsx','jar','apk','elf','exe','dll','pdf','wav','avi','webp','pcapng','pcap','gz','7z','rar','bmp','mp3','ogg','db','sqlite'].includes(ext)||(['png','gif','pdf','bmp'].includes(ext)&&!t.startsWith(ext)))L.push('Warning     the extension “.'+ext+'” may not match the real file type.')}
+if(big){L.push('Note        file is over 32 MiB, so only the first 1 MiB was analysed.')}else{
+try{if(!(window.crypto&&crypto.subtle))throw 0;L.push('SHA-256     '+hex(new Uint8Array(await crypto.subtle.digest('SHA-256',b))))}catch(e){L.push('SHA-256     unavailable (needs a secure page)')}
+let end=-1;if(type.startsWith('PNG')){const i=last(b,[0x49,0x45,0x4e,0x44]);if(i>=0)end=i+8}else if(type.startsWith('JPEG')){const i=last(b,[0xff,0xd9]);if(i>=0)end=i+2}
+if(end>0&&end<b.length)L.push('Hidden data? '+(b.length-end)+' bytes follow the end marker (offset '+end+'). Worth extracting and examining.');
+else if(end>0)L.push('Trailing data none after the end marker.');
+const emb=[['ZIP',[0x50,0x4b,3,4]],['PNG',[0x89,0x50,0x4e,0x47]],['PDF',[0x25,0x50,0x44,0x46]],['GZIP',[0x1f,0x8b,8]]];const found=[];for(const[n,s]of emb){let p=find(b,s,1),c=0;while(p>=0&&c<3){found.push(n+' at '+p);p=find(b,s,p+1);c++}}
+if(found.length)L.push('Embedded signatures '+found.join(', ')+' (can be false positives).');
+const cnt=new Array(256).fill(0);b.forEach(x=>cnt[x]++);let e=0;for(const c of cnt)if(c){const p=c/b.length;e-=p*Math.log2(p)}
+L.push('Entropy     '+e.toFixed(2)+' of 8.00 bits per byte'+(e>7.5?' (looks compressed or encrypted)':''))}
+if(/^(PNG|JPEG|GIF|BMP)/.test(type)||type.startsWith('RIFF')){try{const im=await createImageBitmap(f);L.push('Dimensions  '+im.width+' × '+im.height);im.close()}catch(e){}}
+allStrs=[];let cur='';for(const x of b){if(x>=32&&x<=126)cur+=String.fromCharCode(x);else{if(cur.length>=6)allStrs.push(cur);cur=''}if(allStrs.length>2000)break}if(cur.length>=6)allStrs.push(cur);
+const fl=[];for(const s of allStrs){for(const m of s.match(FL)||[])fl.push(m)}if(fl.length)L.push('Flag-like strings '+[...new Set(fl)].slice(0,10).join(', '));
+$('info').className='';$('info').textContent=L.join('\n');
+let d='';for(let i=0;i<Math.min(256,b.length);i+=16){const r=b.slice(i,i+16);d+=i.toString(16).padStart(8,'0')+'  '+Array.from(r,x=>x.toString(16).padStart(2,'0')).join(' ').padEnd(47)+'  '+Array.from(r,x=>x>=32&&x<=126?String.fromCharCode(x):'.').join('')+'\n'}
+$('hexdump').textContent=d;$('sf').value='';drawStrs()}
+catch(e){$('info').className='err';$('info').textContent='This file couldn’t be read. Try selecting it again.'}};
+
+/* Resources */
+const R0=[['Encoding','CyberChef','https://gchq.github.io/CyberChef/','Chain encoding, decoding and crypto steps visually.','base64 hex binary url sha'],['Encoding','Cryptii','https://cryptii.com/','Convert between encodings and classical ciphers.','cipher text'],['Encoding','dCode','https://www.dcode.fr/en','Reference solvers for classical ciphers and puzzles.','caesar morse vigenere'],['Encoding','Regex101','https://regex101.com/','Build and test regular expressions.','regex pattern'],['Forensics','ExifTool','https://exiftool.org/','Documentation for reading file metadata.','image jpeg png pdf metadata'],['Forensics','File signatures','https://www.garykessler.net/library/file_sigs.html','Look up magic bytes for file formats.','magic bytes zip png pdf'],['Forensics','HexEd.it','https://hexed.it/','Edit and view bytes in the browser.','hex bytes file'],['Forensics','Wireshark docs','https://www.wireshark.org/docs/','Learn packet capture analysis.','pcap network capture'],['Forensics','Epoch Converter','https://www.epochconverter.com/','Understand Unix timestamp formats.','timestamp unix'],['Steganography','StegOnline','https://georgeom.net/StegOnline/','Inspect image colour channels and bit planes.','image png channels lsb'],['Steganography','Audacity','https://www.audacityteam.org/','View audio as a spectrogram.','audio wav spectrogram'],['Steganography','ZXing decoder','https://zxing.org/w/decode.jspx','Read QR codes and barcodes from permitted samples.','qr barcode'],['Web','MDN HTTP','https://developer.mozilla.org/en-US/docs/Web/HTTP','HTTP headers, cookies and requests explained.','http headers cookies'],['Web','OWASP Top Ten','https://owasp.org/www-project-top-ten/','Common web security risks and fixes.','security web'],['Web','JS Beautifier','https://beautifier.io/','Make minified JavaScript readable.','javascript format'],['Web','JSONLint','https://jsonlint.com/','Validate JSON syntax.','json validation'],['Reverse engineering','Ghidra','https://ghidra-sre.org/','Program analysis in an authorised lab.','elf exe program'],['Reverse engineering','Compiler Explorer','https://godbolt.org/','Compare source code with compiler output.','c c++ assembly'],['Reverse engineering','Python dis','https://docs.python.org/3/library/dis.html','Python bytecode documentation.','python bytecode'],['Practice','picoCTF','https://play.picoctf.org/practice','Beginner-friendly practice challenges.','all categories'],['Practice','CryptoHack','https://cryptohack.org/','Cryptography exercises.','cryptography'],['Practice','PortSwigger Academy','https://portswigger.net/web-security','Free web security labs.','web labs'],['Practice','OverTheWire','https://overthewire.org/wargames/','Linux and security wargames.','linux fundamentals']];
+const WHEN={'CyberChef':'You know roughly what the data is and want to chain decode steps. Try its Magic operation when you don’t.','Cryptii':'You want a simple converter for classic encodings.','dCode':'You think it is a classic cipher (Caesar, Vigenère, Morse) and need a solver.','Regex101':'You need to pull patterns out of a big text.','ExifTool':'An image, PDF or document may carry hidden comments, GPS or author data.','File signatures':'A file has the wrong or missing extension. Compare its first bytes.','HexEd.it':'You need to see or edit raw bytes, for example to repair a broken header.','Wireshark docs':'You have a .pcap or .pcapng file. Learn Follow TCP stream and Export Objects.','Epoch Converter':'You see a long number that could be a time.','StegOnline':'An image may hide data in colour channels or bit planes.','Audacity':'Audio may hide a picture or text in its spectrogram. Switch the track to Spectrogram view.','ZXing decoder':'You have a QR code or barcode image.','MDN HTTP':'A web challenge involves headers, cookies or requests.','JS Beautifier':'JavaScript on a page is minified and unreadable.','JSONLint':'A JSON file fails to parse.','Ghidra':'You have a program and need to read what it does. Look for the password or key check.','Compiler Explorer':'You want to see how C code turns into assembly.','Python dis':'You have Python bytecode (.pyc).','picoCTF':'You want beginner challenges with hints.','PortSwigger Academy':'You want to learn web attacks in safe labs.','OverTheWire':'You want to learn Linux basics through games.','OWASP Top Ten':'You want to understand common web weaknesses.','CryptoHack':'You want to practise cryptography step by step.'};
+const EXTRA=[['Steganography','Aperisolve','https://www.aperisolve.com/','Upload an image and it runs many stego tools for you.','image png jpg steghide zsteg binwalk','You have a picture and no clue. This is the closest thing to upload and get output.'],['Steganography','Sonic Visualiser','https://www.sonicvisualiser.org/','Audio viewer with strong spectrogram layers.','audio wav spectrogram','Audacity’s spectrogram isn’t clear enough.'],['Forensics','Binwalk','https://github.com/ReFirmLabs/binwalk','Finds and extracts files hidden inside other files.','embedded carve extract','Quick solve reports data after the end of a file, or an embedded ZIP or PNG.'],['Forensics','NetworkMiner','https://www.netresec.com/?page=NetworkMiner','Pulls files, images and logins out of PCAP captures.','pcap network files credentials','You have a PCAP and want the transferred files without clicking through packets.'],['Reverse engineering','Decompiler Explorer','https://dogbolt.org/','Upload a binary and compare decompiled code from several decompilers.','elf exe binary decompile','You have an ELF or EXE and want to read its logic with no install. It shows code, not the flag.'],['Reverse engineering','Binary Ninja Cloud','https://cloud.binary.ninja/','Disassembler that runs in the browser.','binary disassemble','You want an interactive view of a binary without installing anything.'],['Encoding','FactorDB','http://factordb.com/','Database of known integer factorisations.','rsa factor modulus','An RSA challenge gives a small or reused modulus n.'],['Encoding','RsaCtfTool','https://github.com/RsaCtfTool/RsaCtfTool','Runs many known RSA attacks automatically.','rsa attack','You have n, e and c, or a public key file, and want to try standard attacks.'],['Encoding','CrackStation','https://crackstation.net/','Looks up common password hashes.','hash md5 sha1 password','You have a hash and the challenge allows lookups.'],['Encoding','Hash Analyzer','https://www.tunnelsup.com/hash-analyzer/','Guesses which hash type a string is.','hash identify','You have a hash and don’t know if it is MD5, SHA-1 or something else.'],['Web','jwt.io','https://jwt.io/','Decode and inspect JSON Web Tokens.','jwt token cookie','A cookie or header looks like three Base64 parts joined by dots.'],['Forensics','TinEye','https://tineye.com/','Reverse image search.','osint image','An OSINT challenge shows a photo and asks where or who.'],['Forensics','Wayback Machine','https://web.archive.org/','Old copies of web pages.','osint archive','A page was changed or removed and you need the old version.'],['Practice','CTF101','https://ctf101.org/','Free beginner handbook for every CTF category.','learn beginner','You are new and want each category explained from zero.'],['Practice','CTFtime','https://ctftime.org/','Upcoming events and public write-ups.','events writeups','You want to find a contest, or read how others solved a challenge after it ended.']];
+const EXTRA2=[['Encoding','Base64 Decode','https://www.base64decode.org/','Simple Base64 decoder and encoder.','base64 decode','You have letters and digits that may end with =.'],['Encoding','Caesar Cipher','https://www.dcode.fr/caesar-cipher','Caesar solver that tries every shift.','caesar shift','Text looks like English with the letters shifted.'],['Encoding','ROT13','https://rot13.com/','Quick ROT13 converter.','rot13','Text looks scrambled but keeps the shape of words.'],['Encoding','Morse Translator','https://morsecode.world/international/translator.html','Translate Morse code to text.','morse dots dashes','You see dots, dashes and slashes.'],['Encoding','WolframAlpha','https://www.wolframalpha.com/','Computational engine for maths.','math puzzle equation','A maths puzzle needs solving. Check your event’s rules about outside tools first.'],['Forensics','File Format Wiki','https://fileformats.fandom.com/','Reference for how file formats are structured.','corrupted file format structure','A file is corrupted and you need to know what its bytes should look like.'],['Reverse engineering','Felix Cloutier','https://www.felixcloutier.com/x86/','x86 instruction reference.','assembly x86 instruction','You see assembly and don’t know what an instruction does.'],['Web','URL Decoder','https://www.urldecoder.org/','Decode percent-encoded text.','url encoded percent','Text is full of %20 and %3D style codes.']];
+const PRI={'CyberChef':1,'ExifTool':1,'Cryptii':1,'dCode':1,'StegOnline':1,'HexEd.it':1,'Aperisolve':1,'File signatures':1,'ZXing decoder':2,'Wireshark docs':2,'Ghidra':2,'Audacity':2,'JSONLint':2,'Regex101':2,'JS Beautifier':2};
+const pr=n=>PRI[n]||3,pri=n=>'P'+pr(n);
+const R=[...R0.map(r=>[...r,WHEN[r[1]]||'']),...EXTRA,...EXTRA2];
+let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('ctfnexus-fav')||'[]'))}catch(e){}
+const cats=['All','★ Saved',...new Set(R.map(r=>r[0]))];$('cat').innerHTML=cats.map(c=>'<option>'+c+'</option>').join('');
+function drawRes(){const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),c=$('cat').value;const l=R.filter(r=>(c==='All'||(c==='★ Saved'?fav.has(r[1]):r[0]===c))&&w.every(x=>r.join(' ').toLowerCase().includes(x))).sort((a,b)=>pr(a[1])-pr(b[1]));const box=$('res');box.replaceChildren();if(!l.length){box.textContent='No matches. Try a shorter word or choose All.';return}
+for(const r of l){const d=document.createElement('div');d.className='tile';const s=document.createElement('small');s.textContent=pri(r[1])+' · '+r[0];const h=document.createElement('h3');const a=document.createElement('a');a.href=r[2];a.target='_blank';a.rel='noopener noreferrer';a.textContent=r[1];h.append(a);const p=document.createElement('p');p.textContent=r[3];d.append(s,h,p);if(r[5]){const w=document.createElement('p');w.textContent='Use when: '+r[5];d.append(w)}const f=document.createElement('button');f.className='ghost star';f.textContent=fav.has(r[1])?'★ Saved':'☆ Save';f.setAttribute('aria-pressed',String(fav.has(r[1])));f.onclick=()=>{fav.has(r[1])?fav.delete(r[1]):fav.add(r[1]);try{localStorage.setItem('ctfnexus-fav',JSON.stringify([...fav]))}catch(e){}drawRes()};d.append(f);box.append(d)}}
+$('q').oninput=drawRes;$('cat').onchange=drawRes;drawRes();
+
+/* Notebook */
+try{$('notes').value=localStorage.getItem('ctfnexus-notes')||''}catch(e){}
+$('notes').oninput=()=>{try{localStorage.setItem('ctfnexus-notes',$('notes').value);$('st2').textContent='Saved in this browser.'}catch(e){$('st2').textContent='Couldn’t save here. Copy your notes to keep them.'}};
+$('copyNotes').onclick=()=>copy($('notes').value,$('st2'));
+$('clearNotes').onclick=()=>{if($('clearNotes').dataset.sure){$('notes').value='';try{localStorage.removeItem('ctfnexus-notes')}catch(e){}$('st2').textContent='Notes cleared.';delete $('clearNotes').dataset.sure;$('clearNotes').textContent='Clear notes'}else{$('clearNotes').dataset.sure=1;$('clearNotes').textContent='Click again to confirm';$('st2').textContent='This deletes all notes.'}};
+
+/* Quick solve */
+const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+let KN=/^(?:flag|ctf|picoctf|htb|thm|csaw)$/i;
+const pfx=m=>m.slice(0,m.indexOf('{'));
+const lat=u=>Array.from(u,c=>String.fromCharCode(c)).join('');
+function scanText(name,t,re,F){const vs=[[name,t],[name+' → ROT13',shift(t,13)],[name+' → Atbash',atb(t)],[name+' → reversed',[...t].reverse().join('')]];for(let k=1;k<26;k++)if(k!==13)vs.push([name+' → Caesar '+k,shift(t,k)]);vs.forEach(([n,v],i)=>{for(const m of v.match(re)||[])if(!F.has(m)&&(i===0||KN.test(pfx(m))))F.set(m,n)})}
+function strsOf(b,min){const o=[];let c='';for(const x of b){if(x>=32&&x<=126)c+=String.fromCharCode(x);else{if(c.length>=min)o.push(c);c=''}}if(c.length>=min)o.push(c);c='';for(let i=0;i+1<b.length;i+=2){if(b[i]>=32&&b[i]<=126&&b[i+1]===0)c+=String.fromCharCode(b[i]);else{if(c.length>=min)o.push(c);c=''}}if(c.length>=min)o.push(c);return o}
+function pcapPkts(b){const v=new DataView(b.buffer,b.byteOffset,b.byteLength),out=[],m=v.getUint32(0,false);
+if([0xd4c3b2a1,0x4d3cb2a1,0xa1b2c3d4,0xa1b23c4d].includes(m)){const le=m===0xd4c3b2a1||m===0x4d3cb2a1;let o=24;while(o+16<=b.length){const n=v.getUint32(o+8,le);o+=16;if(n>b.length-o)break;out.push(b.subarray(o,o+n));o+=n}}
+else if(m===0x0a0d0d0a){const le=v.getUint32(8,true)===0x1a2b3c4d;let o=0;while(o+12<=b.length){const t=v.getUint32(o,le),n=v.getUint32(o+4,le);if(n<12||o+n>b.length)break;if(t===6){const c=v.getUint32(o+20,le);out.push(b.subarray(o+28,o+28+c))}else if(t===3)out.push(b.subarray(o+12,o+n-4));o+=n}}
+return out}
+function flowsOf(pk){const S=new Map();for(const p of pk){if(p.length<34)continue;let o=12,t=(p[12]<<8)|p[13];if(t===0x8100){o=16;t=(p[16]<<8)|p[17]}if(t!==0x0800)continue;const ip=o+2,ihl=(p[ip]&15)*4,pr=p[ip+9],tp=ip+ihl,sp=(p[tp]<<8)|p[tp+1],dp=(p[tp+2]<<8)|p[tp+3];let pl;if(pr===6)pl=p.subarray(tp+(p[tp+12]>>4)*4);else if(pr===17)pl=p.subarray(tp+8);else continue;if(!pl||!pl.length)continue;const k=(pr===6?'TCP ':'UDP ')+p.slice(ip+12,ip+16).join('.')+':'+sp+' → '+p.slice(ip+16,ip+20).join('.')+':'+dp;if(!S.has(k))S.set(k,[]);S.get(k).push(pl)}
+return [...S].map(([k,a])=>{const u=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let o=0;for(const x of a){u.set(x,o);o+=x.length}return[k,u]})}
+function pcapRun(b,re,F,N){const pk=pcapPkts(b),fl=flowsOf(pk);N.push('Capture: '+pk.length+' packets, '+fl.length+' IPv4 TCP or UDP flows that carry data.');if(!pk.length)N.push('No packets could be read. The capture may use a link type other than Ethernet. Open it in Wireshark.');
+const kinds=[['PNG',[0x89,0x50,0x4e,0x47]],['JPEG',[0xff,0xd8,0xff]],['ZIP',[0x50,0x4b,3,4]],['PDF',[0x25,0x50,0x44,0x46]],['ELF',[0x7f,0x45,0x4c,0x46]]];
+for(const[k,u]of fl){const t=lat(u.subarray(0,500000));scanText(k,t.slice(0,20000),re,F);
+for(const m of t.matchAll(/Authorization:\s*Basic\s+([A-Za-z0-9+\/=]+)/gi)){try{N.push('HTTP Basic login in '+k+': '+atob(m[1]))}catch(e){}}
+for(const m of t.matchAll(/^(USER|PASS)\s+(.+)$/gim))N.push('FTP '+m[1].toUpperCase()+' in '+k+': '+m[2].trim());
+for(const m of t.matchAll(/(?:user(?:name)?|login|pass(?:word)?|pwd|token|secret|apikey|flag)=[^&\s"]{1,80}/gi))N.push('Form field in '+k+': '+m[0]);
+for(const m of t.matchAll(/^(GET|POST|PUT) (\S+) HTTP/gm))N.push('HTTP request in '+k+': '+m[1]+' '+m[2]);
+for(const[n,sg]of kinds){const i=find(u,sg,0);if(i>=0)N.push('Possible '+n+' file inside '+k+' at byte '+i+'. In Wireshark use File → Export Objects.')}
+for(const x of strsOf(u.subarray(0,500000),8).filter(x=>/^[A-Za-z0-9+\/=_-]{8,}$/.test(x)).slice(0,100))for(const[n,v]of layers(x))scanText(k+' → '+n,v,re,F)}}
+async function lsb(f,re,F,N){try{const im=await createImageBitmap(f),cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const g=cv.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,cv.width,cv.height).data;im.close();N.push('Image pixels checked for hidden least-significant-bit data ('+cv.width+' × '+cv.height+').');
+for(const[n,ch]of Object.entries({RGB:[0,1,2],R:[0],G:[1],B:[2],A:[3]}))for(const msb of[true,false]){const bits=[];for(let i=0;i<d.length&&bits.length<400000;i+=4)for(const k of ch)bits.push(d[i+k]&1);const out=[];for(let i=0;i+8<=bits.length;i+=8){let x=0;for(let j=0;j<8;j++)x=msb?(x<<1)|bits[i+j]:x|(bits[i+j]<<j);out.push(x)}const u=Uint8Array.from(out).subarray(0,20000),tx=lat(u),lbl='Pixel bits '+n+(msb?', first bit is high':', first bit is low');for(const m of tx.match(re)||[])if(!F.has(m))F.set(m,lbl);const rd=strsOf(u,16).find(x=>P(x)>.99);if(rd)N.push('Readable text in '+lbl+': '+rd.slice(0,200))}}catch(e){N.push('Pixel data could not be read for this image.')}}
+const NEXT=[[/^(PNG|JPEG|GIF|BMP)/,['Upload it to Aperisolve, which runs steghide, zsteg, binwalk and more.','Use StegOnline to view every colour channel and bit plane.','Read the metadata with ExifTool.']],[/PCAP/,['Open it in Wireshark: Statistics → Conversations, then right-click a packet → Follow → TCP stream.','Try File → Export Objects → HTTP for transferred files.','Display filters worth trying: http, ftp, dns, tcp contains "flag".']],[/ZIP|GZIP|7-Zip|RAR/,['Extract it and look at every file inside.','If it asks for a password, re-read the challenge text and hints first.','Run binwalk -e on it to look for nested files.']],[/ELF|executable/,['Open it in Decompiler Explorer to read the code without installing anything.','Look for where it compares your input with a secret.','Use Ghidra on your computer for deeper analysis. Run unknown programs only in a lab VM.']],[/PDF/,['Check metadata with ExifTool.','Look for hidden text, layers or attachments.']],[/RIFF|MP3|OGG/,['Open it in Audacity and switch to Spectrogram view.','Listen for Morse code or phone tones, and try playing it backwards or slower.']]];
+function renderQ(F,N,type){const r=$('qres');r.replaceChildren();const mk=(tag,txt,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;return e};
+r.append(mk('div',F.size?'🚩 POSSIBLE FLAG(S) FOUND':'No flag-like text found yet','banner'+(F.size?' ok':'')));
+if(F.size){for(const[m,sc]of[...F].sort((a,b)=>KN.test(pfx(b[0]))-KN.test(pfx(a[0])))){const d=mk('div','','find');d.append(mk('code',m),mk('small','Found via: '+sc));r.append(d)}r.append(mk('p','These are possible flags. Check them against your event’s flag format, then submit.'))}
+const un=[...new Set(N)];if(un.length){const dt=document.createElement('details');dt.open=true;dt.append(mk('summary','Findings ('+un.length+')'));const ul=document.createElement('ul');un.slice(0,60).forEach(x=>ul.append(mk('li',x)));if(un.length>60)ul.append(mk('li','… '+(un.length-60)+' more not shown'));dt.append(ul);r.append(dt)}
+const st=(NEXT.find(([rx])=>rx.test(type))||[0,['Open Text tools and run Auto-detect layered encodings.','Identify a classic cipher with dCode.','Read the challenge text again for hints about the flag format.']])[1];
+if(!F.size){const dt=document.createElement('details');dt.open=true;dt.append(mk('summary','What to try next'));const ol=document.createElement('ol');ol.className='steps';st.forEach(x=>ol.append(mk('li',x)));dt.append(ol);const b=mk('button','Open the Playbook','ghost');b.onclick=()=>document.querySelector('[data-t=play]').click();dt.append(b);r.append(dt)}}
+const dz=$('drop');let qFile=null;
+function setQ(f){if(!f)return;qFile=f;$('qfn').textContent=f.name+' · '+f.size.toLocaleString()+' bytes'}
+dz.onclick=()=>$('qf').click();
+dz.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('qf').click()}};
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>setQ(e.dataTransfer.files[0]));
+$('qf').onchange=()=>setQ($('qf').files[0]);
+$('qgo').onclick=async()=>{const out=$('qres');const t=$('qt').value;if(!t.trim()&&!qFile){out.textContent='Paste some text or choose a file first.';return}out.textContent='Scanning…';
+const px=$('qp').value.trim();KN=new RegExp('^(?:flag|ctf|picoctf|htb|thm|csaw'+(px?'|'+esc(px):'')+')$','i');const re=new RegExp((px?esc(px)+'\\{[^}\\n]{1,200}\\}|':'')+FL.source,'g'),F=new Map(),N=[];let type='Text';
+try{if(t.trim()){scanText('Pasted text',t,re,F);for(const[n,v]of layers(t)){N.push('Decoded ['+n+']: '+v.slice(0,200));scanText(n,v,re,F)}}
+if(qFile){const cap=8*1048576,b=new Uint8Array(await(qFile.size>cap?qFile.slice(0,cap):qFile).arrayBuffer());if(qFile.size>cap)N.push('The file is over 8 MiB, so only the first 8 MiB was scanned.');
+const h=hex(b.slice(0,16));type='Unknown';for(const[sg,n]of sigs)if(h.startsWith(sg)){type=n;break}
+if(type==='Unknown'&&P(lat(b.subarray(0,4000)))>.95){type='Text file';const tx=show(b.subarray(0,300000)).slice(0,20000);scanText('File text',tx,re,F);for(const[n,v]of layers(tx)){N.push('Decoded ['+n+']: '+v.slice(0,200));scanText(n,v,re,F)}}
+N.push('Detected file type: '+type);
+const S=[...new Set(strsOf(b,4))];S.slice(0,1500).forEach(x=>scanText('Strings',x,re,F));
+S.filter(x=>x.length>=8&&x.length<=4000&&/^[A-Za-z0-9+\/=_-]+$/.test(x)).slice(0,300).forEach(x=>{for(const[n,v]of layers(x)){N.push('Decoded string ['+n+']: '+v.slice(0,200));scanText('String → '+n,v,re,F)}});
+S.filter(x=>/passw|secret|token|flag|admin|ctf|key/i.test(x)).slice(0,8).forEach(x=>N.push('Interesting string: '+x.slice(0,200)));
+if(type!=='Text file'){const x=b.subarray(0,262144),d2=new TextDecoder('latin1');for(let k=1;k<256;k++){const y=new Uint8Array(x.length);for(let i=0;i<x.length;i++)y[i]=x[i]^k;for(const m of d2.decode(y).match(re)||[])if(!F.has(m))F.set(m,'XOR with key 0x'+k.toString(16).padStart(2,'0')+' (first 256 KiB)')}}
+let end=-1;if(type.startsWith('PNG')){const i=last(b,[0x49,0x45,0x4e,0x44]);if(i>=0)end=i+8}else if(type.startsWith('JPEG')){const i=last(b,[0xff,0xd9]);if(i>=0)end=i+2}
+if(end>0&&end<b.length){const tail=b.subarray(end);N.push('Hidden data: '+tail.length+' bytes after the image end marker (offset '+end+').');const ts=strsOf(tail,4);ts.forEach(x=>scanText('Data after image end',x,re,F));ts.slice(0,3).forEach(x=>N.push('Text in trailing data: '+x.slice(0,200)));const th=hex(tail.slice(0,8)),tt=sigs.find(([sg])=>th.startsWith(sg));if(tt)N.push('The trailing data looks like: '+tt[1])}
+for(const[n,sg]of[['ZIP',[0x50,0x4b,3,4]],['PNG',[0x89,0x50,0x4e,0x47]],['PDF',[0x25,0x50,0x44,0x46]]]){if(type.startsWith(n))continue;const i=find(b,sg,1);if(i>0)N.push('Possible embedded '+n+' at byte '+i+'. Try binwalk -e on your computer.')}
+if(type.startsWith('PCAP'))pcapRun(b,re,F,N);
+if(/^(PNG|JPEG|GIF|BMP)/.test(type))await lsb(qFile,re,F,N)}
+renderQ(F,N,type)}catch(e){out.textContent='Something went wrong while scanning: '+(e&&e.message?e.message:'unknown error')}};
+
+/* Finder, top 10, practice */
+const SEL=[['Crypto and encoding',[['Unknown encoded text','CyberChef','Encoding analysis'],['A Base64 string','Base64 Decode','Decoding it'],['A hexadecimal string','Cryptii','Hex to text'],['Binary numbers (0s and 1s)','CyberChef','From Binary'],['An unknown classical cipher','dCode','Cipher identification'],['A Caesar cipher','Caesar Cipher','Caesar decoding'],['ROT13','ROT13','Text conversion'],['Morse code','Morse Translator','Morse to text'],['A Vigenère cipher','Cryptii','Vigenère decoding'],['A maths puzzle','WolframAlpha','Maths reference']]],
+['Forensics',[['A file with an unknown extension','File signatures','Finding the real file type'],['Image metadata','ExifTool','Metadata analysis'],['A PCAP network capture','Wireshark docs','Network analysis'],['Hexadecimal file data','HexEd.it','Hex inspection'],['A corrupted file','File Format Wiki','File structure reference'],['A Unix timestamp','Epoch Converter','Timestamp conversion'],['A hash to calculate or verify','CyberChef','Calculating SHA-256 and others']]],
+['Steganography',[['A PNG or JPG image','Aperisolve','Running many image tools at once'],['Hidden patterns in an image','StegOnline','Colour and bit-plane analysis'],['A QR code','ZXing decoder','QR decoding'],['An audio file','Audacity','Spectrogram analysis']]],
+['Web',[['An HTTP request or response','MDN HTTP','HTTP fundamentals'],['JavaScript code','JS Beautifier','Code formatting'],['JSON data','JSONLint','JSON validation'],['URL-encoded text','URL Decoder','URL decoding'],['Web security concepts','OWASP Top Ten','Vulnerability reference'],['Practising web security','PortSwigger Academy','Authorised practice labs']]],
+['Reverse engineering',[['An ELF or EXE file','Ghidra','Program analysis'],['Assembly instructions','Felix Cloutier','x86 instruction reference'],['A C or C++ program','Compiler Explorer','Compiler output analysis'],['Python bytecode','Python dis','Bytecode reference'],['A regular expression','Regex101','Pattern analysis']]]];
+const flat={};
+(function(){const sl=$('sel');for(const[g,items]of SEL){const og=document.createElement('optgroup');og.label=g;items.forEach((it,i)=>{const o=document.createElement('option');o.value=g+'|'+i;o.textContent=it[0];flat[o.value]=it;og.append(o)});sl.append(og)}})();
+function drawSel(){const it=flat[$('sel').value],o=$('selout');o.replaceChildren();if(!it)return;const r=R.find(x=>x[1]===it[1]);if(!r)return;const mk=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};o.append(mk('strong',it[1]+' ('+pri(it[1])+')'),mk('p','Use it for: '+it[2]));if(r[5])o.append(mk('p','Use when: '+r[5]));const a=mk('a','Open website ↗');a.href=r[2];a.target='_blank';a.rel='noopener noreferrer';o.append(a)}
+$('sel').onchange=drawSel;drawSel();
+const TOP=['CyberChef','dCode','Cryptii','StegOnline','Aperisolve','HexEd.it','File signatures','Regex101','MDN HTTP','JS Beautifier'];
+let topv={};try{topv=JSON.parse(localStorage.getItem('ctfnexus-top')||'{}')}catch(e){}
+const upd=()=>{$('topn').textContent=TOP.filter(n=>topv[n]).length+'/10 done'};
+(function(){const b=$('top');for(const nm of TOP){const r=R.find(x=>x[1]===nm),l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!topv[nm];c.onchange=()=>{topv[nm]=c.checked;try{localStorage.setItem('ctfnexus-top',JSON.stringify(topv))}catch(e){}upd()};const a=document.createElement('a');a.href=r[2];a.target='_blank';a.rel='noopener noreferrer';a.textContent=nm;l.append(c,a);b.append(l)}upd()})();
+$('copyTop').onclick=()=>copy(TOP.map(n=>n+' - '+R.find(x=>x[1]===n)[2]).join('\n'),$('st3'));
+(function(){const b=$('prac');for(const[n,w]of[['picoCTF','All categories'],['CryptoHack','Cryptography'],['PortSwigger Academy','Web security'],['OverTheWire','Linux fundamentals'],['CTFtime','Previous CTF write-ups']]){const r=R.find(x=>x[1]===n),d=document.createElement('div'),a=document.createElement('a');a.href=r[2];a.target='_blank';a.rel='noopener noreferrer';a.textContent=n;d.append(a,' · '+w);b.append(d)}})();
+
+/* Playbook */
+const PB=[
+['Strange text or an encoded string','Random-looking letters and digits, a trailing =, only 0 and 1, dots and dashes, or numbers called n, e and c.',['Paste it into Quick solve.','Open Text tools and run Auto-detect layered encodings.','Still stuck? Try CyberChef with its Magic operation, or the dCode cipher identifier.','Values named n, e and c mean RSA. Check FactorDB, then try RsaCtfTool on your own computer.'],['CyberChef','dCode','FactorDB','RsaCtfTool','CryptoHack']],
+['A picture that looks normal','A PNG, JPG or BMP with no obvious clue. The flag may be in the pixels, the metadata or bytes added at the end.',['Drop it into Quick solve. It checks pixel bits, hidden text and data after the image.','Upload it to Aperisolve for steghide, zsteg and binwalk results in one go.','Use StegOnline to flip through colour channels and bit planes.','Read the metadata with ExifTool.'],['Aperisolve','StegOnline','ExifTool','Binwalk']],
+['Audio file','A WAV or MP3 that sounds odd, or has noise at the start or end.',['Open it in Audacity and switch the track to Spectrogram view. Text or images often appear there.','Try slowing it down or playing it backwards. Listen for Morse code or phone tones.','Sonic Visualiser gives a sharper spectrogram.'],['Audacity','Sonic Visualiser']],
+['Network capture (PCAP)','A .pcap or .pcapng file from Wireshark.',['Drop it into Quick solve. It lists web requests, logins, form fields and files it spots inside the traffic.','Open it in Wireshark. Statistics → Conversations shows who talked to whom. Right-click a packet → Follow → TCP stream.','File → Export Objects → HTTP saves transferred files. Filters: http, ftp, dns, tcp contains "flag".','NetworkMiner can pull out files and logins automatically.'],['Wireshark docs','NetworkMiner']],
+['A file that won’t open','Wrong extension, no extension, or an archive with something inside.',['Drop it into Quick solve to see its real type.','Compare its first bytes with the signature list. Rename it to the right extension.','Use a hex editor to repair a damaged header.','binwalk -e extracts files hidden inside other files.'],['File signatures','HexEd.it','Binwalk']],
+['A program (ELF or EXE)','A binary that asks for a password or prints a message. No site hands you the flag. You read the code to find what it checks for.',['Drop it into Quick solve for strings and single-byte XOR hits.','Open it in Decompiler Explorer to read the code without installing anything.','Look for where your input is compared with a secret value.','Move to Ghidra for deeper work. Run unknown programs only in a lab VM.'],['Decompiler Explorer','Binary Ninja Cloud','Ghidra','Compiler Explorer']],
+['A website challenge','A page, login form or API.',['Read the page source and the browser’s Network tab.','Check cookies and tokens. A value with two dots is likely a JWT.','Look at robots.txt and comments in the HTML or scripts.','Learn the common attacks in safe labs first.'],['MDN HTTP','jwt.io','JS Beautifier','PortSwigger Academy','OWASP Top Ten']],
+['A hash or a photo clue','A string like 5f4dcc3b5aa765d61d8327deb882cf99, or a photo that asks where or who.',['Identify the hash type, then look it up if the challenge allows it.','For photos, run a reverse image search and check old page copies.'],['Hash Analyzer','CrackStation','TinEye','Wayback Machine']],
+['New to all of this','You don’t know where to start.',['Read the free handbook for each category.','Practise on beginner challenges with hints.','Find events and read public write-ups after they end.'],['CTF101','picoCTF','CTFtime','OverTheWire']]];
+(function(){const box=$('play');for(const[title,signs,steps,sites]of PB){const dt=document.createElement('details');const sm=document.createElement('summary');sm.textContent=title;const p=document.createElement('p');p.textContent=signs;const ol=document.createElement('ol');ol.className='steps';steps.forEach(x=>{const li=document.createElement('li');li.textContent=x;ol.append(li)});const ln=document.createElement('div');ln.className='links';for(const n of sites){const r=R.find(x=>x[1]===n);if(!r)continue;const a=document.createElement('a');a.href=r[2];a.target='_blank';a.rel='noopener noreferrer';a.textContent=n;ln.append(a)}dt.append(sm,p,ol,ln);box.append(dt)}})();
+
+/* Tabs */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!=='p-'+b.dataset.t)});
+</script>
+</body>
+</html>
